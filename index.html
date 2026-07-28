@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勉強タイマー</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">勉強タイマー</h1>
+
+    <div class="clock-wrap" id="clockWrap">
+      <div class="clock-face" id="clockFace">
+        <div class="ticks" id="ticks"></div>
+        <div class="clock-center">
+          <div class="hover-info" id="hoverInfo">
+            <div class="time-main" id="timeMain">00:00</div>
+            <div class="time-sub" id="timeSub">今日の合計 0分</div>
+          </div>
+          <div class="idle-dot" id="idleDot"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">カーソルを時計の上に置くと時間が見えます</p>
+
+    <div class="controls">
+      <button id="toggleBtn" class="btn btn-primary">開始</button>
+      <button id="resetBtn" class="btn btn-ghost">リセット</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

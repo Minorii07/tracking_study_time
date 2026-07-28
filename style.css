@@ -1,0 +1,188 @@
+:root {
+  --bg: #F7F4FB;
+  --card: #FFFFFF;
+  --ink: #6B6478;
+  --ink-soft: #A79FB3;
+  --track: #F0ECF7;
+  --ring-shadow: rgba(150, 130, 190, 0.18);
+
+  --p1: #FFD9EC; /* pastel pink */
+  --p2: #FFF3C4; /* pastel yellow */
+  --p3: #D6F5D0; /* pastel green */
+  --p4: #CDEFFF; /* pastel blue */
+  --p5: #E4D4FF; /* pastel purple */
+
+  --progress: 0deg;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 32px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.clock-wrap {
+  padding: 18px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 12px 32px var(--ring-shadow);
+}
+
+.clock-face {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      transparent var(--progress),
+      var(--track) var(--progress),
+      var(--track) 360deg
+    ),
+    conic-gradient(
+      from 0deg,
+      var(--p1) 0deg,
+      var(--p2) 90deg,
+      var(--p3) 180deg,
+      var(--p4) 270deg,
+      var(--p1) 360deg
+    );
+  transition: background 0.4s linear;
+}
+
+.ticks {
+  position: absolute;
+  inset: 0;
+}
+
+.tick {
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  background: rgba(107, 100, 120, 0.28);
+  border-radius: 2px;
+}
+
+.clock-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hover-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.clock-wrap:hover .hover-info,
+.clock-wrap.touch-active .hover-info {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.clock-wrap:hover .idle-dot,
+.clock-wrap.touch-active .idle-dot {
+  opacity: 0;
+}
+
+.time-main {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-sub {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.idle-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--p4), var(--p5));
+  color: #574E68;
+  box-shadow: 0 6px 16px rgba(180, 165, 220, 0.35);
+}
+
+.btn-primary.is-running {
+  background: linear-gradient(135deg, var(--p1), var(--p2));
+}
+
+.btn-ghost {
+  background: var(--track);
+  color: var(--ink-soft);
+}
